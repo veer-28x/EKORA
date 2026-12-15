@@ -7,73 +7,260 @@
 <title>EKORA — A soft little world for two</title>
 <style>
 :root{--bg:#100914;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.11);--pink:#ff69b4;--pink2:#df65dc;--text:#fff4fb;--muted:#cdb8cb;--line:rgba(255,190,230,.18);--shadow:0 18px 55px #0006}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,#70234e 0,transparent 34%),radial-gradient(ellipse at 88% 20%,#46206e 0,transparent 38%),linear-gradient(145deg,#100914,#1b1022 58%,#100914);background-attachment:fixed;overflow-x:hidden}
-button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}.app{max-width:980px;margin:auto;padding:24px 16px calc(112px + env(safe-area-inset-bottom))}.brand{text-align:center;padding:18px 8px 22px}.brand .logo{font-size:42px;filter:drop-shadow(0 0 18px #ff69b4)}.brand h1{letter-spacing:.28em;font-size:clamp(25px,6vw,38px);margin:8px 0}.brand p{color:var(--muted);letter-spacing:.09em;margin:0}.glass{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:27px;box-shadow:var(--shadow),inset 0 1px 0 #ffffff18;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;margin:16px 0;animation:rise .55s both}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{overscroll-behavior-y:none;overscroll-behavior-x:none}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button,a,.nav,.glass,.page,.brand,.item,.tag{ -webkit-user-select:none;user-select:none; -webkit-touch-callout:none}input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}html{scroll-behavior:auto;overscroll-behavior-y:none;overscroll-behavior-x:none}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,#70234e 0,transparent 34%),radial-gradient(ellipse at 88% 20%,#46206e 0,transparent 38%),linear-gradient(145deg,#100914,#1b1022 58%,#100914);background-attachment:fixed;overflow-x:hidden}
+button,input,textarea{font:inherit}button{touch-action:manipulation}a{-webkit-user-drag:none}img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}button{cursor:pointer;color:inherit}.hidden{display:none!important}.app{max-width:980px;margin:auto;padding:24px 16px calc(112px + env(safe-area-inset-bottom))}.brand{text-align:center;padding:18px 8px 22px;position:relative}.menu-toggle{position:absolute;right:8px;top:8px;width:34px;height:34px;border:1px solid #9ab6ff55;border-radius:11px;background:linear-gradient(135deg,#ffffff18,#8b7cff22);color:#fff;font-size:18px;box-shadow:0 0 20px #8b7cff25}.top-menu{position:absolute;right:8px;top:70px;z-index:30;min-width:180px;padding:9px;border:1px solid #9ab6ff55;border-radius:17px;background:#101831f5;backdrop-filter:blur(18px);box-shadow:0 16px 40px #0009;text-align:left}.top-menu button{width:100%;padding:13px;border:0;border-radius:12px;background:#ffffff0b;color:#f5f6ff;text-align:left;font-weight:750}.top-menu button:active{background:#ff6ec733}.brand .logo{font-size:42px;filter:drop-shadow(0 0 18px #ff69b4)}.brand h1{letter-spacing:.28em;font-size:clamp(25px,6vw,38px);margin:8px 0}.brand p{color:var(--muted);letter-spacing:.09em;margin:0}.glass{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:27px;box-shadow:var(--shadow),inset 0 1px 0 #ffffff18;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:22px;margin:16px 0;animation:rise .55s both}
 @keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@keyframes float{0%{transform:translateY(15px) rotate(-8deg);opacity:0}15%{opacity:.7}85%{opacity:.7}100%{transform:translateY(-110vh) rotate(18deg);opacity:0}}@keyframes glow{0%,100%{filter:drop-shadow(0 0 5px #ff69b4)}50%{filter:drop-shadow(0 0 22px #ff69b4)}}@keyframes pop{0%{transform:scale(.65);opacity:0}75%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 h2,h3{margin:0 0 12px}h2{font-size:23px}h3{font-size:18px}.muted,.hint{color:var(--muted)}.small{font-size:13px}.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.person{padding:17px;border:1px solid var(--line);border-radius:22px;background:#ffffff0b;text-align:center;min-width:0}.person b{display:block;margin-top:6px;overflow-wrap:anywhere}.heart{color:var(--pink);font-size:34px;animation:pulse 1.25s infinite,glow 2.4s infinite}.btn{border:0;border-radius:17px;padding:14px 18px;background:linear-gradient(100deg,var(--pink),var(--pink2));font-weight:800;color:white;box-shadow:0 9px 25px #ed5bb64a;transition:transform .18s,filter .18s;width:100%}.btn:active{transform:scale(.97)}.btn.secondary{background:#ffffff12;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#9d345c}.field{width:100%;padding:14px 15px;border-radius:15px;border:1px solid var(--line);background:#170f20;color:white;outline:none}.field:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff69b426}textarea.field{min-height:100px;resize:vertical}.page{display:none;animation:rise .35s}.page.active{display:block}.nav-wrap{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#160d20e8,#100914f7);border-top:1px solid #ffb5df2b;backdrop-filter:blur(18px)}.nav{max-width:980px;margin:auto;display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 2px 2px}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 76px;min-width:76px;border:1px solid transparent;background:#ffffff08;border-radius:17px;padding:9px 5px 8px;color:#d9c4d7;font-size:11px;font-weight:700;white-space:nowrap}.nav button .ico{display:block;font-size:19px;margin-bottom:3px}.nav button.active{background:linear-gradient(140deg,#ff69b43b,#d76de52b);border-color:#ff8acb7a;color:#ff9bd2;box-shadow:0 0 18px #ff69b426}.line-card{text-align:center;padding:25px 18px}.quote{font-size:clamp(18px,4vw,23px);font-weight:750;line-height:1.5}.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#ff69b421;color:#ffadd8;font-size:12px}.list{display:grid;gap:10px}.item{padding:14px;border-radius:16px;background:#ffffff0b;border:1px solid var(--line);overflow-wrap:anywhere}.item small{color:var(--muted)}.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sticker{border:1px solid var(--line);background:#ffffff0c;border-radius:18px;padding:13px 5px;font-size:35px;transition:transform .2s;animation:pop .45s both}.sticker:active{transform:scale(1.12)}.secret-heart{display:grid;place-items:center;min-height:280px;text-align:center}.big-heart{border:0;background:transparent;font-size:105px;animation:pulse 1.2s infinite,glow 2.5s infinite;filter:drop-shadow(0 0 15px #ff69b4)}.partner-reveal{font-size:25px;color:#ff9bd2;font-weight:850;animation:pop .4s}.toast{position:fixed;z-index:40;left:50%;bottom:100px;transform:translateX(-50%);padding:12px 18px;border-radius:99px;background:#2c1832;border:1px solid var(--line);box-shadow:var(--shadow);max-width:90%;text-align:center}.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.floaty{position:absolute;bottom:-35px;left:var(--x);font-size:var(--s);animation:float var(--d) linear forwards;opacity:0}.app,.nav-wrap{position:relative;z-index:1}.nav-wrap{position:fixed}.auth{max-width:460px;margin:4vh auto}.auth .brand{padding-bottom:8px}.date-number{font-size:clamp(30px,8vw,48px);font-weight:900;letter-spacing:.08em;color:#ff8bc9;text-align:center;margin:20px 0}.footer-note{text-align:center;color:#aa91a9;font-size:12px;margin-top:22px}
 @keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.16)}16%{transform:scale(1)}24%{transform:scale(1.12)}38%{transform:scale(1)} }
 .home-heart-wrap{text-align:center;padding:22px 10px}.home-heart{border:0;background:transparent;color:#ff69b4;font-size:88px;line-height:1;animation:heartbeat 1.35s infinite,glow 2.5s infinite;filter:drop-shadow(0 0 18px #ff69b4)}.home-heart-caption{color:#ffd0e9;font-size:13px;letter-spacing:.08em;margin-top:9px}.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #ff9bd2;box-shadow:0 0 18px #ff69b455;background:#ffffff12}.avatar.small-avatar{width:42px;height:42px}.profile-row{display:flex;align-items:center;gap:12px}.chat-row{display:flex;margin:8px 0}.chat-row.mine{justify-content:flex-end}.chat-row.theirs{justify-content:flex-start}.chat-bubble{max-width:82%;padding:11px 14px;border-radius:18px;background:#ffffff12;border:1px solid var(--line);overflow-wrap:anywhere}.chat-row.mine .chat-bubble{background:linear-gradient(135deg,#a83d82,#743b91);border-color:#ff9bd255;border-bottom-right-radius:5px}.chat-row.theirs .chat-bubble{border-bottom-left-radius:5px}.chat-meta{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:5px;font-size:10px;color:#e7c9df}.seen{color:#8fe3ff;font-weight:800}.gallery-actions{display:flex;gap:10px;flex-wrap:wrap}.gallery-actions a{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:13px;background:#ffffff12;border:1px solid var(--line);color:#ffd0e9;font-weight:700}.profile-upload{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 @media(max-width:480px){.app{padding:14px 12px calc(108px + env(safe-area-inset-bottom))}.glass{padding:17px;border-radius:23px}.two{gap:8px}.person{padding:13px 8px}.sticker-grid{grid-template-columns:repeat(4,1fr)}.nav button{flex-basis:69px;min-width:69px}}
+
+/* EKORA FUTURE LOVE UI */
+:root{--bg:#070b19;--panel:rgba(15,25,49,.72);--panel2:rgba(27,39,72,.78);--pink:#ff6ec7;--pink2:#9b7bff;--text:#f5f6ff;--muted:#b6c2e2;--line:rgba(139,178,255,.22);--shadow:0 22px 70px rgba(0,0,0,.42)}
+body{background:radial-gradient(ellipse at 12% 5%,rgba(65,89,190,.38),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(196,58,158,.25),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(33,111,154,.20),transparent 42%),linear-gradient(145deg,#070b19,#10152c 55%,#080b18);background-attachment:fixed}
+.brand .logo{color:#ff83d3;text-shadow:0 0 12px #ff6ec7,0 0 34px #8e7cff}.brand h1{letter-spacing:.34em;text-shadow:0 0 28px #8e7cff66}.brand p{letter-spacing:.14em;text-transform:uppercase;font-size:10px;color:#b9c7ef}
+.glass{background:linear-gradient(145deg,rgba(22,34,67,.82),rgba(12,19,40,.72));border:1px solid rgba(139,178,255,.24);border-radius:26px;box-shadow:0 18px 55px #02040e88,inset 0 1px 0 #ffffff18;backdrop-filter:blur(22px)}
+.glass h2,.glass h3{letter-spacing:.015em}.tag{background:linear-gradient(100deg,#ff6ec72b,#8b7cff35);border:1px solid #ff9de333;color:#ffc4e8;letter-spacing:.08em;text-transform:uppercase}
+.btn{background:linear-gradient(105deg,#ed5fba,#8a75ff 58%,#4eb9db);box-shadow:0 8px 28px #8c63ff38,0 0 0 1px #ffffff16 inset;letter-spacing:.015em}.btn.secondary{background:linear-gradient(120deg,#ffffff12,#8a9fff12);border:1px solid #9ab6ff42;color:#e8eaff}.field{background:rgba(5,11,28,.76);border:1px solid #829bdb45;color:#f8f7ff}.field:focus{border-color:#ff80d0;box-shadow:0 0 0 3px #a778ff30,0 0 22px #8b70ff22}
+.person{background:linear-gradient(145deg,#ffffff0d,#7c8cff0a);border-color:#8daaff36}.avatar{border-color:#ff8bd7;box-shadow:0 0 0 4px #a47bff1b,0 0 22px #ff69b455}.home-heart-wrap{background:radial-gradient(circle at 50% 48%,#a94b9d30,transparent 58%),linear-gradient(145deg,#182448c9,#11172ec9)}
+.home-heart{color:#ff78ce;text-shadow:0 0 24px #ff61c8}.home-heart-caption{color:#c8d4ff;letter-spacing:.16em}.nav-wrap{background:linear-gradient(180deg,#101831ed,#080d1df7);border-top:1px solid #8ba8ff36;box-shadow:0 -12px 38px #03061266}.nav button{background:#ffffff08;color:#b8c5e9;border-color:#ffffff08}.nav button.active{background:linear-gradient(140deg,#ff69b43b,#8d7bff3d);border-color:#ff8acb80;color:#ffc0e8;box-shadow:0 0 22px #8d7bff36}
+.item{background:linear-gradient(120deg,#ffffff0c,#8b9dff08);border-color:#91a9e52b}.quote{color:#ffe1f3;text-shadow:0 0 22px #f16cc326}.date-number{color:#ff9bdc;text-shadow:0 0 22px #ff69b455}.toast{background:#111a35;border-color:#9a8cff66}.gallery-actions a{background:#ffffff10;border-color:#91a9e544;color:#eacfff}
+.page.active{animation:futureIn .42s cubic-bezier(.2,.8,.2,1)}@keyframes futureIn{from{opacity:0;transform:translateY(12px) scale(.99);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}.countdown-unit{padding:13px 6px;border-radius:16px;text-align:center;background:linear-gradient(145deg,#ffffff12,#8b7cff12);border:1px solid #a2b4ff35;box-shadow:inset 0 1px #ffffff12}.countdown-unit strong{display:block;font-size:clamp(22px,6vw,31px);font-variant-numeric:tabular-nums;color:#ffd0ed;text-shadow:0 0 18px #ff69b455}.countdown-unit span{display:block;margin-top:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b9c8f0}.countdown-caption{text-align:center;color:#cbd7ff;font-size:12px;letter-spacing:.08em}
+.connection-status{padding:14px;border-radius:17px;border:1px solid #78e4c955;background:linear-gradient(120deg,#44d8b515,#8b7cff12);color:#d7ffef}.connection-status strong{color:#8ff2d1}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#aebff0}
+.main-brand{height:40px;min-height:40px;padding:0;margin:0 0 4px}.main-brand .top-menu{top:42px}.home-countdown{margin-top:8px}.home-countdown .countdown-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:480px){.countdown-grid{gap:7px}.countdown-unit{padding:11px 3px}.countdown-unit strong{font-size:24px}.countdown-unit span{font-size:9px}.brand{padding-top:12px}}
+
+
+/* FUTURISTIC HOME MODULES */
+.menu-toggle{width:30px;height:30px;border-radius:9px;font-size:15px;right:10px;top:5px;box-shadow:0 0 18px #8b7cff35}
+.brand.main-brand{height:36px;min-height:36px}
+.holo-card{position:relative;overflow:hidden;border-color:#9a9eff55;box-shadow:0 18px 55px #03061199,0 0 28px #8b7cff12,inset 0 1px #ffffff20}
+.holo-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#ffffff08 48%,transparent 72%);transform:translateX(-100%);animation:scanGlow 8s linear infinite}
+@keyframes scanGlow{to{transform:translateX(100%)}}
+.module-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#aebfff}
+.question-card{background:radial-gradient(ellipse at 90% 0%,#a44d9a2b,transparent 55%),linear-gradient(145deg,#1b2850ed,#10182fe8)}
+.mood-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.mood-choice{border:1px solid #a5b4ff35;background:#ffffff0a;border-radius:15px;padding:10px 3px;color:#e9eaff;font-size:11px;min-width:0}
+.mood-choice span{display:block;font-size:22px;margin-bottom:4px}
+.mood-choice.selected{border-color:#ff8bd7;background:linear-gradient(145deg,#ff6ec733,#8b7cff35);box-shadow:0 0 18px #a477ff35}
+.quick-compose{display:grid;gap:9px;padding:14px;border:1px solid #91a9e538;border-radius:18px;background:#ffffff08}
+@media(max-width:380px){.mood-row{gap:4px}.mood-choice{font-size:10px;padding:9px 1px}.mood-choice span{font-size:20px}}
+
+
+/* EKORA // NEON ORBIT INTERFACE — complete visual reskin */
+:root{--bg:#050711;--panel:rgba(10,17,34,.88);--panel2:rgba(17,27,52,.92);--pink:#ff4fd8;--pink2:#6e7bff;--text:#f2f7ff;--muted:#9baacb;--line:rgba(83,220,255,.24);--shadow:0 24px 70px rgba(0,0,0,.58)}
+html{background:#050711}
+body{color:#eff7ff;background-color:#050711;background-image:linear-gradient(rgba(80,150,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(80,150,220,.045) 1px,transparent 1px),radial-gradient(ellipse at 12% 0%,#163d70 0,transparent 34%),radial-gradient(ellipse at 90% 22%,#54145e 0,transparent 31%),radial-gradient(ellipse at 50% 100%,#092b40 0,transparent 42%),linear-gradient(145deg,#050711,#090e20 58%,#050711);background-size:32px 32px,32px 32px,auto,auto,auto,auto;background-attachment:fixed}
+.app{max-width:760px;padding:16px 13px calc(116px + env(safe-area-inset-bottom))}
+.brand.main-brand{height:34px;min-height:34px;margin-bottom:3px}
+.menu-toggle{width:28px;height:28px;right:4px;top:1px;border-radius:8px;border:1px solid #57dfff88;background:rgba(6,17,35,.88);color:#7cecff;font-size:14px;box-shadow:0 0 0 3px #36cfff12,0 0 22px #35cfff35}
+.top-menu{top:38px;background:rgba(5,12,28,.97);border:1px solid #55dcff77;border-radius:12px;box-shadow:0 0 28px #19bfff25}
+.top-menu button{background:linear-gradient(100deg,#102b46,#181b3d);border:1px solid #53dfff28;color:#e9faff;border-radius:9px}
+.glass{position:relative;overflow:hidden;padding:18px;margin:13px 0;border-radius:19px;background:linear-gradient(145deg,rgba(12,24,47,.94),rgba(7,12,27,.94));border:1px solid rgba(74,216,255,.28);box-shadow:0 15px 42px #0008,inset 0 1px #b8f4ff14,0 0 22px #00bfff0a;backdrop-filter:blur(20px)}
+.glass:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 0%,#7cecff09 42%,transparent 62%);opacity:.8}
+.glass>*{position:relative;z-index:1}
+.glass h2,.glass h3{color:#f4f8ff;letter-spacing:.025em}
+.person{border-radius:15px;padding:14px 8px;background:linear-gradient(145deg,#101e3b,#0a1228);border:1px solid #4fdfff3d;box-shadow:inset 0 0 22px #20bfff0b}
+.person span{color:#78dff7!important;letter-spacing:.15em;font-size:10px}
+.person b{color:#fff;font-size:17px}
+.avatar{border:2px solid #58e5ff;box-shadow:0 0 0 4px #35dfff15,0 0 24px #24dfff45}
+.home-countdown{background:radial-gradient(ellipse at 50% 0%,#5b2d8755,transparent 62%),linear-gradient(145deg,#101a38,#080e20);border-color:#b66dff55}
+.countdown-unit{border-radius:12px;padding:12px 4px;background:linear-gradient(145deg,#102b45,#11122e);border:1px solid #4bdfff4d;box-shadow:inset 0 0 18px #27dfff0b,0 0 14px #19bfff0b}
+.countdown-unit strong{font-size:clamp(21px,5.5vw,29px);color:#7beaff;text-shadow:0 0 14px #27dfff77}
+.countdown-unit span{color:#aebee2;font-size:9px;letter-spacing:.14em}
+.countdown-caption{color:#a9c8e8;letter-spacing:.055em}
+.anniversary-glow{position:relative;overflow:hidden;border-color:#ff70d977!important;box-shadow:0 0 24px #ff4fc522,inset 0 0 28px #6b3d8b22!important;animation:anniversaryPulse 3.2s ease-in-out infinite}
+.anniversary-glow:before{content:"";position:absolute;inset:-60% -30%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 72%,#ff78d522 82%,transparent 92%);animation:anniversaryOrbit 9s linear infinite}
+.anniversary-glow>*{position:relative;z-index:1}
+.anniversary-glow .countdown-unit{animation:countPop .55s ease both}
+.anniversary-glow .countdown-unit:nth-child(2n){animation-delay:.08s}
+.anniversary-glow .countdown-unit strong{animation:numberGlow 2s ease-in-out infinite alternate}
+@keyframes anniversaryPulse{50%{box-shadow:0 0 34px #ff4fc544,inset 0 0 34px #6b3d8b33}}
+@keyframes anniversaryOrbit{to{transform:rotate(360deg)}}
+@keyframes countPop{from{opacity:0;transform:translateY(9px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes numberGlow{to{text-shadow:0 0 22px #ff68d9,0 0 34px #27dfff88}}
+.home-heart-wrap{background:radial-gradient(circle at 50% 48%,#ff42d52b,transparent 46%),linear-gradient(145deg,#111a37,#080d1e);border-color:#ff55d955}
+.home-heart{color:#ff5bdc;text-shadow:0 0 14px #ff4edc,0 0 40px #ff4edc;filter:drop-shadow(0 0 18px #ff4edc)}
+.home-heart-caption{color:#83dff5;letter-spacing:.2em;font-size:10px}
+.btn{position:relative;overflow:hidden;border-radius:11px;padding:13px 16px;background:linear-gradient(105deg,#00bde9,#566dff 55%,#b44cff);border:1px solid #a3f3ff55;box-shadow:0 8px 24px #286dff38,0 0 18px #00cfff17;color:white;text-transform:none;letter-spacing:.035em}
+.btn.secondary{background:linear-gradient(110deg,#102a43,#191b3d);border:1px solid #52dfff66;color:#a9efff;box-shadow:inset 0 0 16px #29bfff0c}
+.btn.danger{background:linear-gradient(100deg,#7d244f,#351a45)}
+.field{background:rgba(3,9,22,.9);border:1px solid #3caecb66;border-radius:11px;color:#f1faff;box-shadow:inset 0 2px 12px #0005}
+.field::placeholder{color:#7185a9}
+.field:focus{border-color:#6beaff;box-shadow:0 0 0 3px #36dfff20,0 0 20px #36dfff18}
+.tag{background:#102d48;border:1px solid #42dfff55;color:#82eaff;border-radius:6px;font-size:9px;letter-spacing:.17em}
+.module-kicker,.eyebrow{color:#73eaff;letter-spacing:.2em}
+.question-card{background:radial-gradient(ellipse at 100% 0%,#5d267b55,transparent 58%),linear-gradient(145deg,#101b39,#090e20);border-color:#a45fff66}
+.holo-card{border-radius:17px;border-color:#5e8dff55;box-shadow:0 14px 36px #0007,inset 0 0 24px #397dff0a}
+.mood-choice{border-radius:10px;background:#0a1930;border:1px solid #46cfe944;color:#cdefff}
+.mood-choice.selected{background:linear-gradient(145deg,#123d59,#392052);border-color:#ff5bdd;box-shadow:0 0 18px #ff4edc30}
+.item{border-radius:12px;background:linear-gradient(110deg,#0c1c34,#10132d);border:1px solid #4acde933}
+.quick-compose{border-radius:13px;background:#07152a;border-color:#42dfff44}
+.connection-status{background:linear-gradient(110deg,#073b3b55,#14234b);border-color:#48f1d377;color:#c8fff1}
+.nav-wrap{background:rgba(4,9,22,.96);border-top:1px solid #42dfff55;box-shadow:0 -12px 38px #000b,0 0 24px #13bfff13;backdrop-filter:blur(22px)}
+.nav{max-width:760px;gap:6px}
+.nav button{border-radius:11px;background:linear-gradient(160deg,#0b1930,#0a1022);border:1px solid #35527a66;color:#91a9c9;padding:9px 4px 8px}
+.nav button .ico{color:#75dff5}
+.nav button.active{background:linear-gradient(145deg,#123c56,#28204c);border-color:#5ce7ff;color:#fff;box-shadow:0 0 0 1px #43dfff22,0 0 20px #25cfff2d}
+.nav button.active .ico{color:#ff6cdb;text-shadow:0 0 12px #ff4edc}
+.chat-bubble{background:#0d2440;border-color:#3bd7ee55}
+.chat-row.mine .chat-bubble{background:linear-gradient(135deg,#34306c,#762d75);border-color:#ff70db66}
+.gallery-actions a{background:#0d2841;border-color:#4bdfff55;color:#9eeeff;border-radius:10px}
+.sticker{background:#0d1c35;border-color:#46cce955;border-radius:13px}
+.toast{background:#07172c;border:1px solid #53dfff88;box-shadow:0 0 26px #14bfff35}
+.floaty{color:#59e8ff;text-shadow:0 0 14px #4bdfff}
+.page.active{animation:orbitEnter .38s ease-out}
+@keyframes orbitEnter{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:480px){.app{padding-left:11px;padding-right:11px}.glass{padding:15px;border-radius:17px}.person{padding:12px 5px}.nav button{flex-basis:68px;min-width:68px}.countdown-grid{gap:6px}.countdown-unit{padding:10px 2px}}
+
+
+/* EKORA FIVE NEW SHARED FEATURES */
+.feature-hero{padding:22px;border:1px solid #9bb6ff44;border-radius:22px;background:linear-gradient(135deg,#ff6ec71c,#8b7cff20,#4eb9db12);box-shadow:0 0 28px #8b7cff18}.feature-icon{font-size:42px;filter:drop-shadow(0 0 12px #ff6ec7)}.feature-result{padding:16px;border-radius:17px;background:#ffffff0d;border:1px solid #9bb6ff33;line-height:1.55;overflow-wrap:anywhere}.galaxy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.memory-star{min-height:104px;border:1px solid #9bb6ff44;border-radius:18px;background:radial-gradient(circle at 50% 35%,#ff8cdb33,transparent 55%),#ffffff09;display:grid;place-items:center;text-align:center;padding:10px}.memory-star b{font-size:28px;color:#ffd3f0;text-shadow:0 0 15px #ff6ec7}.memory-star span{font-size:11px;color:#cbd5f4;overflow-wrap:anywhere}.signal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.signal-btn{border:1px solid #9bb6ff55;border-radius:16px;padding:16px 8px;background:linear-gradient(135deg,#ffffff12,#8b7cff20);font-weight:800}.heartbeat-orb{width:150px;height:150px;border-radius:50%;margin:12px auto;display:grid;place-items:center;font-size:70px;background:radial-gradient(circle,#ff6ec744,#8b7cff20 55%,transparent 70%);animation:heartbeat 1.35s infinite,glow 2.5s infinite}.online-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8bffbd;box-shadow:0 0 12px #8bffbd;margin-right:7px}.offline-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8790aa;margin-right:7px}@media(max-width:420px){.galaxy-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+.home-top-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin:10px 0 14px}
+.home-top-grid>.glass{margin:0;padding:13px 12px;border-radius:21px;min-width:0}
+.home-couple-card{display:flex;flex-direction:column;justify-content:center;gap:10px;background:linear-gradient(145deg,#101d39,#0a1228);border-color:#4b9fe955}
+.home-person-line{display:flex;align-items:center;gap:9px;min-width:0;padding:7px;border:1px solid #83baff28;border-radius:14px;background:#ffffff08}
+.home-person-line>div{display:grid;gap:2px;min-width:0}.home-person-name{align-content:center}
+.home-person-line b{font-size:13px;overflow-wrap:anywhere}
+.home-person-line .small{font-size:9px;letter-spacing:.15em}
+.home-mini-avatar{width:38px;height:38px;flex:0 0 38px;border-color:#77ddff;box-shadow:0 0 12px #50cfff35}
+.home-pair-heart{text-align:center;color:#ff77d7;font-size:18px;line-height:12px;text-shadow:0 0 15px #ff4edc}
+.today-photo-card{background:linear-gradient(145deg,#171a3b,#101329);border-color:#9b83ff66;display:flex;flex-direction:column;gap:9px}
+.today-photo-heading{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.today-photo-heading h3{font-size:14px;margin:3px 0 0}
+.today-photo-count{display:grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border-radius:50px;background:#8c7cff25;border:1px solid #a99aff66;color:#d8d0ff;font-size:11px;font-weight:800}
+.today-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-height:78px;align-content:start}
+.today-photo-grid a{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:10px;border:1px solid #8ebaff55;background:#080f20}
+.today-photo-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.today-photo-empty{grid-column:1/-1;font-size:10px;line-height:1.45;color:#b9c8f0;margin:5px 0}
+.today-photo-foot{font-size:9px;line-height:1.3;color:#aebff0}
+@media(max-width:360px){.home-top-grid{gap:7px}.home-top-grid>.glass{padding:10px 8px}.home-mini-avatar{width:32px;height:32px;flex-basis:32px}.home-person-line{gap:6px;padding:6px}.home-person-line b{font-size:11px}}
+
+
+/* Cinematic Earth-to-infinity love journey */
+.cosmos-stars{position:absolute;inset:-35%;background-repeat:repeat;pointer-events:none;opacity:.8}
+.stars-back{background-image:radial-gradient(1px 1px at 20px 30px,#fff 99%,transparent),radial-gradient(1px 1px at 90px 120px,#b9d8ff 99%,transparent),radial-gradient(1px 1px at 170px 60px,#fff 99%,transparent);background-size:210px 190px;animation:starsFloat 90s linear infinite}
+.stars-mid{background-image:radial-gradient(1.5px 1.5px at 40px 80px,#fff 99%,transparent),radial-gradient(2px 2px at 140px 150px,#b5caff 99%,transparent);background-size:230px 220px;opacity:.65;animation:starsFloat 48s linear infinite reverse}
+.stars-front{background-image:radial-gradient(2px 2px at 60px 60px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 190px 130px,#d4e7ff 99%,transparent);background-size:260px 210px;opacity:0}
+.cosmos-nebula{position:absolute;width:150%;height:70%;left:-25%;top:10%;filter:blur(34px);opacity:.22;mix-blend-mode:screen;pointer-events:none}
+.nebula-one{background:radial-gradient(ellipse at 30% 50%,#6a37c9,transparent 45%),radial-gradient(ellipse at 70% 40%,#145da7,transparent 40%);transform:rotate(-18deg)}
+.nebula-two{background:radial-gradient(ellipse at 55% 60%,#a52f86,transparent 35%),radial-gradient(ellipse at 20% 30%,#2551a8,transparent 40%);transform:rotate(22deg);opacity:.15}
+.earth-globe{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 35% 32%,#56b77e 0 7%,transparent 8%),radial-gradient(ellipse at 58% 25%,#73c58a 0 9%,transparent 10%),radial-gradient(ellipse at 68% 55%,#56a978 0 12%,transparent 13%),radial-gradient(ellipse at 28% 63%,#4a9b72 0 8%,transparent 9%),linear-gradient(160deg,#4eabe0,#164a91 55%,#071b4a);filter:saturate(1.2)}
+.earth-clouds{position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(165deg,transparent 0 23px,#d8f4ff55 26px,#fff9 30px,transparent 36px);filter:blur(7px);opacity:.4;transform:rotate(-12deg)}
+.earth-glow{position:absolute;inset:-2%;border-radius:50%;box-shadow:inset 0 15px 35px #b9f0ff77}
+.earth-atmosphere{position:absolute;inset:-5%;border-radius:50%;border-top:5px solid #9deaffbb;filter:blur(7px)}
+.zoom-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.ending-kicker{font-size:8px;letter-spacing:.22em;color:#c4d9ff;opacity:.85;margin-bottom:20px}.ending-heart{font-size:36px;color:#ff75c8;text-shadow:0 0 15px #ff61c9,0 0 45px #ff4ca9;animation:heartBeat 1.3s ease-in-out infinite}.ending-words{font-size:clamp(34px,10vw,58px);line-height:.98;font-weight:950;letter-spacing:.08em;color:#fff;text-shadow:0 0 12px #fff,0 0 35px #9c91ff,0 0 70px #ff65c7;margin:15px 0}.ending-words span{background:linear-gradient(90deg,#fff,#ff9bd9,#a9c8ff);background-clip:text;-webkit-background-clip:text;color:transparent}.ending-subtitle{font-size:9px;letter-spacing:.35em;color:#e7d8ff;margin-top:15px}
+.cosmic-hint{position:absolute;bottom:17px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.2em;color:#c6d9ff;text-shadow:0 0 10px #6a9cff}
+@keyframes starsFloat{to{background-position:500px -600px}}
+@keyframes earthPullAway{0%{transform:translateX(-50%) scale(1);bottom:-45%;opacity:1}20%{transform:translateX(-50%) scale(.65);bottom:-55%}55%{transform:translateX(-50%) scale(.18);bottom:-75%;opacity:.65}100%{transform:translateX(-50%) scale(.015);bottom:-90%;opacity:0}}
+@keyframes starZoom{0%{transform:scale(1);opacity:.8}30%{transform:scale(1.5);opacity:1}100%{transform:scale(5);opacity:1}}
+@keyframes starRush{0%{opacity:0;transform:scale(.7)}35%{opacity:.8}100%{opacity:1;transform:scale(3.8)}}
+@keyframes nebulaReveal{0%{opacity:.12;transform:scale(.8)}55%{opacity:.5;transform:scale(1.5)}100%{opacity:.85;transform:scale(2.1)}}
+@keyframes hintFade{to{opacity:0}}
+@keyframes flashAtEnd{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+@keyframes heartBeat{50%{transform:scale(1.25)}}
+
+/* AURORA + INFINITE HEART EXPERIENCES */
+.aurora-scene{height:390px;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 100%,#133c68 0,transparent 55%),linear-gradient(#030817,#09172a 65%,#06101d);border:1px solid #62dfff55;isolation:isolate}
+.aurora-scene:before,.aurora-scene:after{content:"";position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 25%,#3affb522 38%,#6affcf88 45%,#8a7bff55 52%,#ff68d633 59%,transparent 72%);filter:blur(22px);transform:rotate(-12deg);animation:auroraWave 9s ease-in-out infinite alternate;mix-blend-mode:screen}
+.aurora-scene:after{opacity:.65;animation-duration:14s;animation-delay:-5s;transform:rotate(12deg) scaleX(-1)}
+@keyframes auroraWave{0%{translate:-18% 12%;scale:1 .8}100%{translate:18% -10%;scale:1.15 1.25}}
+.aurora-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 55%,transparent),radial-gradient(1px 1px at 31% 42%,#fff 55%,transparent),radial-gradient(2px 2px at 77% 22%,#fff 55%,transparent),radial-gradient(1px 1px at 88% 61%,#fff 55%,transparent),radial-gradient(1px 1px at 54% 13%,#fff 55%,transparent);background-size:180px 150px;animation:starDrift 35s linear infinite;opacity:.8}
+@keyframes starDrift{to{background-position:180px 150px}}
+.aurora-copy{position:absolute;z-index:2;bottom:22px;left:14px;right:14px;text-align:center;text-shadow:0 2px 16px #000;font-weight:800;letter-spacing:.12em}
+.heart-universe{height:390px;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at center,#21134b,#080b20 62%,#02040c);border:1px solid #ff65df66}
+.heart-universe canvas{width:100%;height:100%;display:block}.heart-universe-label{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;text-shadow:0 0 20px #ff52db,0 0 42px #9d70ff;font-weight:950;letter-spacing:.2em;font-size:clamp(22px,6vw,36px);opacity:0;transition:opacity 1.5s}.heart-universe-label.show{opacity:1}.experience-note{text-align:center;color:#b8c8ee;font-size:12px;line-height:1.5}
+
+/* ANNIVERSARY COUNTDOWN — PLAIN TEXT, NO UNIT BOXES */
+.countdown-grid{display:block!important;margin:16px 0!important;text-align:center;line-height:2.15;letter-spacing:.01em}
+.countdown-unit{display:inline!important;padding:0!important;margin:0 5px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:initial!important;white-space:nowrap}
+.countdown-unit strong{display:inline!important;font-size:clamp(17px,4.5vw,23px)!important;font-weight:800;color:#ffd0ed;text-shadow:0 0 14px #ff69b455;font-variant-numeric:tabular-nums}
+.countdown-unit span{display:inline!important;margin:0 0 0 4px!important;font-size:13px!important;letter-spacing:.02em!important;text-transform:none!important;color:#cbd7ff}
+.countdown-unit:not(:last-child)::after{content:'·';display:inline-block;margin-left:10px;color:#ff9bdc;opacity:.8}
+@keyframes countdownTextGlow{0%,100%{text-shadow:0 0 9px #ff69b433}50%{text-shadow:0 0 19px #ff69b488}}
+.countdown-unit strong{animation:countdownTextGlow 3s ease-in-out infinite}
+@media(max-width:480px){.countdown-unit{margin:0 3px!important}.countdown-unit span{font-size:12px!important}.countdown-unit:not(:last-child)::after{margin-left:6px}}
 </style>
 </head>
 <body>
 <div class="floaties" id="floaties"></div>
 <div class="app">
-  <section id="authView" class="auth">
-    <header class="brand"><div class="logo">♥</div><h1>EKORA</h1><p>a soft little world made for two</p></header>
+  <section id="authView" class="auth hidden">
+    <header class="brand"><div class="logo">♥</div><h1>EKORA</h1><p>YOUR PRIVATE UNIVERSE · JUST THE TWO OF YOU</p></header>
     <div class="glass stack">
-      <div class="row between"><h2 id="authTitle">Welcome back, love</h2><span class="tag">💗 together</span></div>
-      <div id="nameWrap" class="hidden"><label class="small muted">Your name</label><input id="nameInput" class="field" placeholder="What should we call you?"></div>
-      <label class="small muted">Email</label><input id="emailInput" class="field" type="email" autocomplete="email" placeholder="you@example.com">
+      <div class="row between"><h2 id="authTitle">Your universe awaits</h2><span class="tag">✦ YOUR SPACE</span></div>
+      <div id="nameWrap" class="hidden"><label class="small muted">How should we call you?</label><input id="nameInput" class="field" placeholder="Enter your display name"></div>
+      <label class="small muted">Email address</label><input id="emailInput" class="field" type="email" autocomplete="email" placeholder="you@example.com">
       <label class="small muted">Password</label><input id="passwordInput" class="field" type="password" autocomplete="current-password" placeholder="At least 6 characters">
       <button id="authBtn" class="btn">Log in 💕</button>
       <button id="authToggle" class="btn secondary">Create a new account</button>
-      <p class="hint small">Your little world is private to your signed-in account and connected partner.</p>
+      <p class="hint small">A private space for two hearts. Sign in to continue to your shared universe.</p>
     </div>
   </section>
 
   <main id="mainView" class="hidden">
-    <header class="brand"><div class="logo">♥</div><h1>EKORA</h1><p>a soft little world made for two</p></header>
+    <header class="brand main-brand"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button><div class="top-menu hidden" id="topMenu"><button type="button" onclick="openSettingsFromMenu()">⚙️ &nbsp; Settings</button></div></header>
     <section id="home" class="page active">
-      <div class="glass">
-        <div class="two">
-          <div class="person"><img id="myAvatar" class="avatar" alt="Your profile photo"><span class="small muted">YOU</span><b id="myName">You</b></div>
-          <div class="person"><img id="partnerAvatar" class="avatar" alt="Partner profile photo"><span class="small muted">PARTNER</span><b id="partnerName">Not connected</b></div>
+      <div class="home-top-grid">
+        <div class="glass home-couple-card">
+          <div class="module-kicker">YOUR LITTLE WORLD</div>
+          <div class="home-person-line"><img id="myAvatar" class="avatar home-mini-avatar" alt="Your profile photo"><div><span class="small muted">YOU</span><b id="myName">You</b></div></div>
+          <div class="home-pair-heart">♡</div>
+          <div class="home-person-line"><img id="partnerAvatar" class="avatar home-mini-avatar" alt="Partner profile photo"><div class="home-person-name"><b id="partnerName">Not connected</b></div></div>
         </div>
+        <div class="glass today-photo-card">
+          <div class="today-photo-heading"><div><div class="module-kicker">SHARED MOMENTS</div><h3>Today's photos</h3></div><span class="today-photo-count" id="todayPhotoCount">0</span></div>
+          <div class="today-photo-grid" id="todayPhotos"><p class="today-photo-empty">Today's shared photos will appear here. 📸</p></div>
+          <small class="muted today-photo-foot">Photos sent today by either of you</small>
+        </div>
+      </div>
+      <div class="glass stack home-countdown">
+        <h3>Our next anniversary ✦</h3>
+        <div id="homeDateCountdown" class="countdown-grid"><div class="countdown-unit"><strong>--</strong><span>Years</span></div><div class="countdown-unit"><strong>--</strong><span>Months</span></div><div class="countdown-unit"><strong>--</strong><span>Weeks</span></div><div class="countdown-unit"><strong>--</strong><span>Days</span></div><div class="countdown-unit"><strong>--</strong><span>Hours</span></div><div class="countdown-unit"><strong>--</strong><span>Minutes</span></div><div class="countdown-unit"><strong>--</strong><span>Seconds</span></div></div>
+        <p class="countdown-caption" id="homeDateMessage">Set your anniversary date to start the countdown.</p>
+        <button class="btn secondary" onclick="showPage('date')">Edit anniversary date</button>
       </div>
       <div class="glass home-heart-wrap"><button class="home-heart" aria-label="Heartbeat">♥</button><div class="home-heart-caption">TWO HEARTS · ONE LITTLE UNIVERSE</div></div>
       <div class="glass">
-        <h2>Our little universe, our forever ✨</h2>
-        <p id="welcomeText" class="muted">A little place made for your favourite person.</p>
-        <div class="item" id="connectionHint">Not connected yet. Create an invite code or enter your partner’s code.</div>
-        <button class="btn" onclick="showPage('connect')">Find your person 💞</button>
+        <h2>Your universe. Your person. Your forever. ✦</h2>
+        <p id="welcomeText" class="muted">A universe of shared moments, little surprises and forever memories.</p>
+        <div class="item" id="connectionHint">Your shared universe is waiting to be activated.</div>
+        <button class="btn" onclick="showPage('connect')">Open partner setup ✦</button>
       </div>
-      <div class="glass">
-        <h3>Our special day 💕</h3><div class="date-number" id="countdown">Set your date</div>
-        <p class="muted small" id="dateLabel" style="text-align:center">Every day is special with you.</p>
-        <button class="btn secondary" onclick="showPage('date')">Our anniversary</button>
+      <div class="glass line-card"><span class="tag">✦ TRANSMISSION FROM THE HEART</span><p class="quote" id="romanticLine">In every version of tomorrow, I hope I find you there. ✦</p><small class="muted">A fresh heart message every hour</small></div>
+      <div class="glass holo-card question-card stack">
+        <div class="row between"><span class="module-kicker">✦ DAILY LOVE SIGNAL</span><span class="tag">TODAY'S QUESTION</span></div>
+        <h3 id="dailyQuestion">What is one little thing I do that always makes you smile?</h3>
+        <textarea id="dailyAnswer" class="field" maxlength="700" placeholder="Write your answer for your person..."></textarea>
+        <button id="saveDailyAnswer" class="btn">Send today's answer 💗</button>
+        <small class="muted">A new question appears every day.</small>
       </div>
-      <div class="glass line-card"><span class="tag">A little reminder for you</span><p class="quote" id="romanticLine">You are my favourite notification, every single day. 💗</p><small class="muted">A new little love note every hour</small></div>
+      
+      
+      
     </section>
 
     <section id="connect" class="page">
-      <div class="glass stack"><h2>Find your person 💌</h2><p class="muted">Create an invite code and share it with your partner. They can enter it here to connect.</p><button id="createInvite" class="btn">Create invite code</button><div id="inviteBox" class="item hidden"><small>Your invite code</small><h2 id="inviteCode" style="letter-spacing:.18em"></h2><button id="copyInvite" class="btn secondary">Copy code</button></div><div class="divider"></div><label class="small muted">Partner's invite code</label><input id="joinCode" class="field" placeholder="Enter their code" autocapitalize="characters"><button id="joinInvite" class="btn">Connect with my person 💗</button><p class="hint small">Only connect with someone you trust. A couple space is shared by both members.</p></div>
+      <div class="glass stack"><h2>Partner link portal ✦</h2><p class="muted">Create a private one-time access code and share it only with your person.</p><button id="createInvite" class="btn">Generate private code</button><div id="inviteBox" class="item hidden"><small>YOUR PRIVATE ACCESS CODE</small><h2 id="inviteCode" style="letter-spacing:.18em"></h2><button id="copyInvite" class="btn secondary">Copy access code</button></div><div class="divider"></div><label class="small muted">Enter your partner's access code</label><input id="joinCode" class="field" placeholder="Enter your partner’s invite code" autocapitalize="characters"><button id="joinInvite" class="btn">Link our universes 💗</button><p class="hint small">One private link. Two members. A space that belongs only to you both.</p></div>
     </section>
 
     <section id="date" class="page">
-      <div class="glass stack"><h2>Our special day 💞</h2><p class="muted">Choose the date you want to celebrate together.</p><input id="anniversaryInput" class="field" type="date"><button id="saveDate" class="btn">Save our date</button><div class="date-number" id="dateCountdown">♡</div><p class="muted" id="dateMessage" style="text-align:center">A lifetime of little moments starts here.</p></div>
+      <div class="glass stack anniversary-glow"><h2>Our next anniversary ✦</h2><p class="muted">Every second brings us closer to another beautiful memory.</p><div id="anniversarySetup"><label class="small muted" for="anniversaryInput">OUR SPECIAL DATE</label><input id="anniversaryInput" class="field" type="date"><button id="saveDate" class="btn">Save anniversary date 💗</button></div><div id="dateCountdown" class="countdown-grid"><div class="countdown-unit"><strong>--</strong><span>Years</span></div><div class="countdown-unit"><strong>--</strong><span>Months</span></div><div class="countdown-unit"><strong>--</strong><span>Weeks</span></div><div class="countdown-unit"><strong>--</strong><span>Days</span></div><div class="countdown-unit"><strong>--</strong><span>Hours</span></div><div class="countdown-unit"><strong>--</strong><span>Minutes</span></div><div class="countdown-unit"><strong>--</strong><span>Seconds</span></div></div><p class="countdown-caption" id="dateMessage">Set your special date to start the countdown. ♡</p><button id="editAnniversary" class="btn secondary hidden" type="button">Edit anniversary date</button></div>
     </section>
 
     <section id="notes" class="page">
-      <div class="glass stack"><h2>Love notes 💌</h2><p class="muted">Leave a little piece of your heart.</p><textarea id="noteText" class="field" maxlength="2000" placeholder="Write something sweet..."></textarea><button id="addNote" class="btn">Send love note</button><div id="notesList" class="list"></div></div>
+      <div class="glass stack"><h2>Heart-to-heart notes ✦</h2><p class="muted">Leave a message that your favourite person can keep close.</p><textarea id="noteText" class="field" maxlength="2000" placeholder="Write something sweet..."></textarea><button id="addNote" class="btn">Send love note</button><div id="notesList" class="list"></div></div>
     </section>
 
     <section id="memories" class="page">
-      <div class="glass stack"><h2>Our memories ✨</h2><textarea id="memoryText" class="field" maxlength="2000" placeholder="Save a moment you never want to forget..."></textarea><button id="addMemory" class="btn">Save memory</button><div id="memoriesList" class="list"></div></div>
+      <div class="glass stack"><h2>Moments worth keeping ✦</h2><textarea id="memoryText" class="field" maxlength="2000" placeholder="Capture a moment you want to remember forever..."></textarea><button id="addMemory" class="btn">Save memory</button><div id="memoriesList" class="list"></div></div>
     </section>
 
     <section id="gallery" class="page">
-      <div class="glass stack"><h2>Our little gallery 📸</h2><p class="muted small">Share photos up to 10 MB each. Your partner can see them here too. 💗</p><input id="galleryFile" class="field" type="file" accept="image/jpeg,image/png,image/webp"><button id="uploadFile" class="btn">Upload memory</button><div id="galleryList" class="list"></div></div>
+      <div class="glass stack"><h2>Our shared collection ✦</h2><p class="muted small">A private collection of moments, shared between just the two of you.</p><input id="galleryFile" class="field" type="file" accept="image/jpeg,image/png,image/webp"><button id="uploadFile" class="btn">Add to our collection</button><div id="galleryList" class="list"></div></div>
     </section>
 
     <section id="chat" class="page">
@@ -81,24 +268,49 @@ h2,h3{margin:0 0 12px}h2{font-size:23px}h3{font-size:18px}.muted,.hint{color:var
     </section>
 
     <section id="stickers" class="page">
-      <div class="glass"><h2>Dudu & Bubu corner 🧸</h2><p class="muted">Tap a cute sticker to send it to your love.</p><div class="sticker-grid" id="stickerGrid"></div></div>
+      <div class="glass"><h2>Little joy station 🧸</h2><p class="muted">Send a tiny dose of happiness to your favourite person.</p><div class="sticker-grid" id="stickerGrid"></div></div>
     </section>
 
     <section id="heartpage" class="page">
-      <div class="glass secret-heart"><p class="tag">A tiny secret for you</p><button class="big-heart" id="revealHeart" aria-label="Reveal your partner's name">♥</button><div id="revealedName" class="partner-reveal hidden"></div><p class="muted small">Tap the heart to see who lives inside it.</p></div>
+      <div class="glass secret-heart"><p class="tag">✦ SECRET HEART SIGNAL</p><button class="big-heart" id="revealHeart" aria-label="Reveal your partner's name">♥</button><div id="revealedName" class="partner-reveal hidden"></div><p class="muted small">Activate the heart to reveal your favourite human.</p></div>
     </section>
 
-    <section id="settings" class="page">
-      <div class="glass stack"><h2>Your little settings ⚙️</h2><div class="profile-upload"><img id="settingsAvatar" class="avatar" alt="Your profile photo"><div class="stack" style="flex:1;min-width:180px"><label class="small muted">Your profile picture</label><input id="profileFile" class="field" type="file" accept="image/jpeg,image/png,image/webp"><button id="uploadProfile" class="btn secondary">Update profile photo 📷</button></div></div><label class="small muted">Your display name</label><input id="editName" class="field" maxlength="60" placeholder="Your name"><button id="saveName" class="btn">Save name</button><button id="logout" class="btn secondary">Log out</button></div>
+
+    <section id="mystery" class="page">
+      <div class="glass stack"><div class="feature-hero"><div class="feature-icon">🎁</div><span class="tag">DAILY SURPRISE</span><h2>Mystery Box</h2><p class="muted">A little surprise, made for your favourite person.</p></div><div class="feature-result" id="mysteryContent">Your mystery box is waiting to be opened.</div><button id="openMystery" class="btn">Unlock today's surprise ✦</button><small class="muted">One surprise per day. Your unlock is shared in your couple chat.</small></div>
     </section>
-    <p class="footer-note">Made with a little extra love. ♡</p>
+
+    <section id="battle" class="page">
+      <div class="glass stack"><div class="feature-hero"><div class="feature-icon">⚔️</div><span class="tag">TWO PLAYER CHALLENGE</span><h2>Couple Battle</h2><p class="muted">Answer a fun question about your relationship. Send your answer to your person.</p></div><div class="feature-result" id="battleQuestion">Loading today's question…</div><textarea id="battleAnswer" class="field" maxlength="500" placeholder="Your answer..."></textarea><button id="sendBattle" class="btn">Send my answer 💗</button><div id="battleHistory" class="list"></div></div>
+    </section>
+
+    <section id="signal" class="page">
+      <div class="glass stack"><div class="feature-hero"><div class="feature-icon">💌</div><span class="tag">INSTANT HEART MESSAGE</span><h2>Secret Signal</h2><p class="muted">Send a tiny signal when words are too much.</p></div><div class="signal-grid"><button class="signal-btn" data-signal="I miss you 🥺">🥺<br>Miss you</button><button class="signal-btn" data-signal="Send me a hug 🫂">🫂<br>Need a hug</button><button class="signal-btn" data-signal="Call me when free 📞">📞<br>Call me</button><button class="signal-btn" data-signal="I love you endlessly 💗">💗<br>Love you</button></div><div id="signalStatus" class="feature-result">Your secret signals will appear in your shared chat.</div></div>
+    </section>
+
+    <section id="heartbeat" class="page">
+      <div class="glass stack" style="text-align:center"><div class="feature-hero"><div class="feature-icon">💓</div><span class="tag">LIVE CONNECTION</span><h2>Heartbeat Connection</h2><p class="muted">When both of you are active in EKORA, your hearts glow together.</p></div><div class="heartbeat-orb">♥</div><div class="feature-result" id="heartbeatStatus"><span class="offline-dot"></span>Waiting for your person…</div><small class="muted">Online status refreshes while the app is open. It may take a short moment to update.</small></div>
+    </section>
+
+
+    <section id="aurora" class="page">
+      <div class="glass stack"><div class="feature-hero"><div class="feature-icon">🌌</div><span class="tag">NORTHERN LIGHTS</span><h2>Aurora Love Experience</h2><p class="muted">A living sky of dancing lights, made for the two of you.</p></div><div class="aurora-scene" role="img" aria-label="Animated aurora lights and stars"><div class="aurora-stars"></div><div class="aurora-copy" id="auroraName">YOUR LOVE, UNDER THE SAME SKY</div></div><p class="experience-note">Watch the colours dance across your own little night sky.</p><button class="btn secondary" id="auroraSound">♫ Sound: OFF</button></div>
+    </section>
+    <section id="infiniteheart" class="page">
+      <div class="glass stack"><div class="feature-hero"><div class="feature-icon">❤️</div><span class="tag">MADE OF A THOUSAND STARS</span><h2>Infinite Heart</h2><p class="muted">Tap the universe and watch a heart appear from stardust.</p></div><div class="heart-universe"><canvas id="heartStars" aria-label="Particles forming a glowing heart"></canvas><div class="heart-universe-label" id="heartUniverseLabel">INFINITE<br>LOVE</div></div><p class="experience-note">A universe full of stars, and every one reminds me of you.</p><button class="btn" id="heartReveal">Create our infinite heart ✨</button><button class="btn secondary" id="heartReset">Replay animation ↻</button></div>
+    </section>
+    <section id="settings" class="page">
+      <div class="glass stack"><h2>Connection control ✦</h2><div id="connectionSettings" class="connection-status">Your private partner link is not active yet.</div><button id="settingsConnectBtn" class="btn secondary" onclick="showPage('connect')">Set up partner link</button></div>
+      <div class="glass stack"><h2>Personal control centre ⚙️</h2><div class="profile-upload"><img id="settingsAvatar" class="avatar" alt="Your profile photo"><div class="stack" style="flex:1;min-width:180px"><label class="small muted">Profile identity image</label><input id="profileFile" class="field" type="file" accept="image/jpeg,image/png,image/webp"><button id="uploadProfile" class="btn secondary">Save profile image 📷</button></div></div><label class="small muted">Your display name</label><input id="editName" class="field" maxlength="60" placeholder="Your display name"><button id="saveName" class="btn">Update display name</button><button id="logout" class="btn secondary">Sign out securely</button></div>
+    </section>
+    <p class="footer-note">DESIGNED FOR TWO · POWERED BY YOUR STORY ✦</p>
   </main>
 </div>
 
 <nav class="nav-wrap hidden" id="navWrap" aria-label="Main navigation">
   <div class="nav" id="nav">
     <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
-    <button data-page="connect"><span class="ico">♡</span>Connect</button>
+    <button id="connectNavBtn" data-page="connect"><span class="ico">♡</span>Connect</button>
     <button data-page="date"><span class="ico">♥</span>Date</button>
     <button data-page="notes"><span class="ico">✉</span>Notes</button>
     <button data-page="memories"><span class="ico">✧</span>Memories</button>
@@ -106,7 +318,12 @@ h2,h3{margin:0 0 12px}h2{font-size:23px}h3{font-size:18px}.muted,.hint{color:var
     <button data-page="chat"><span class="ico">☏</span>Chat</button>
     <button data-page="stickers"><span class="ico">🧸</span>Stickers</button>
     <button data-page="heartpage"><span class="ico">💗</span>Heart</button>
-    <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+    <button data-page="mystery"><span class="ico">🎁</span>Mystery</button>
+    <button data-page="battle"><span class="ico">⚔️</span>Battle</button>
+    <button data-page="signal"><span class="ico">💌</span>Signal</button>
+    <button data-page="heartbeat"><span class="ico">💓</span>Heartbeat</button>
+    <button data-page="aurora"><span class="ico">🌌</span>Aurora</button>
+    <button data-page="infiniteheart"><span class="ico">❤️</span>Infinite Heart</button>
   </div>
 </nav>
 <div id="toast" class="toast hidden"></div>
@@ -129,42 +346,55 @@ const $ = id => document.getElementById(id);
 let auth, db, me=null, profile=null, couple=null, unsubProfile=null, unsubs=[];
 let signupMode=false, currentCoupleId=null;
 const lines=[
-"You are my favourite notification, every single day. 💗",
-"If home had a heartbeat, it would sound like you. 🏡",
-"I'd choose you in every lifetime, in every little universe. ✨",
-"Your smile is my safest place. 🌷",
-"Even ordinary days feel magical with you. 💞",
-"My heart has your name written all over it. 💓",
-"You make my world softer, warmer, and brighter. ☀️",
-"One lifetime feels too short for all my love. ♡",
-"You're the plot twist my heart always needed. 🎀",
-"With you, even silence feels like a love song. 🎶",
-"You're my favourite hello and hardest goodbye. 💌",
-"I hope you never forget how precious you are to me. 🧸",
-"Every little moment with you becomes a big memory. ✨",
-"My forever favourite person is you. 💗",
-"Somehow, you make everything feel okay. 🌙",
-"I found my favourite place in your arms. ♡",
-"You're the sweetest part of every day. 🍓",
-"If I could pause time, I'd choose this moment with you. 💕",
-"You're my once-upon-a-time and happily-ever-after. 📖",
-"Sending you a pocketful of hugs and a sky full of kisses. 💋",
-"You're my favourite reason to smile at my phone. 📱",
-"Life is cuter with you in it. 🐻",
-"Your name is my heart's favourite word. 💘",
-"Whatever the day brings, I'm on your team. 🤝"
+"In every version of tomorrow, I hope I find you there. ✦",
+"You are the calm in my chaos and the glow in my galaxy. 🌌",
+"Some souls feel like they were written in the same constellation. ✨",
+"If time could choose a favourite moment, I hope it would be us. 💗",
+"You make the ordinary feel like a beautiful discovery. 🌷",
+"My favourite destination will always be wherever you are. 🪐",
+"Even the stars look a little closer when I think of you. 🌙",
+"I would find you in a thousand lifetimes and a million galaxies. ♡",
+"You are the softest part of my strongest days. 🎀",
+"Our story is my favourite place to get lost. 📖",
+"A little more of you makes every day brighter. ☀️",
+"You are my once-in-a-universe kind of person. 💫",
+"Every heartbeat writes another line in our story. 💓",
+"The world is wide, but my heart knows its way to you. 🧭",
+"I hope life keeps giving us reasons to choose each other. 💞",
+"With you, forever feels like a beautiful beginning. 🌠",
+"You are the magic I never knew how to ask for. ✨",
+"No distance can make a heart forget its favourite home. 🏡",
+"My favourite future has both of us in it. 💗",
+"If love had a light, yours would guide me home. 🕯️",
+"You turn little moments into memories I want to keep. 🫶",
+"Two hearts, one orbit, endless possibilities. 🪐",
+"I will keep choosing you in all the quiet little ways. 🌹",
+"You are my favourite kind of always. ♾️"
 ];
 const stickers=["🧸💗","🐻‍❄️💕","💋","🥺👉👈","🫂","🍓","💞","😘","🌷","🎀","🐻","💌"];
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2800)}
 function errText(e){const c=e&&e.code||'';const map={'auth/email-already-in-use':'This email already has an account. Log in instead.','auth/invalid-email':'Please enter a valid email.','auth/weak-password':'Use a password with at least 6 characters.','auth/user-not-found':'No account found. Create one first.','auth/wrong-password':'That password is not correct.','auth/invalid-credential':'Email or password is incorrect.','auth/unauthorized-domain':'Add this website domain in Firebase Authentication → Settings → Authorized domains.','auth/api-key-not-valid':'Firebase API key was rejected. Check the Web App config and Google Cloud API restrictions.','permission-denied':'Firebase permission denied. Check your Firestore/Storage Rules.','storage/unauthorized':'Storage permission denied. Check Storage Rules and partner connection.'};return map[c]||((e&&e.message)||'Something went wrong. Please try again.')+' ('+c+')'}
-function showPage(id){if(id==='chat'&&currentCoupleId)setTimeout(()=>markChatRead(currentCoupleId),250);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const active=document.querySelector('#nav button.active');if(active)active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});window.scrollTo({top:0,behavior:'smooth'})}
+function openSettingsFromMenu(){showPage('settings');$('topMenu').classList.add('hidden');$('menuToggle').setAttribute('aria-expanded','false')}
+$('menuToggle').addEventListener('click',()=>{const menu=$('topMenu'),opening=menu.classList.contains('hidden');menu.classList.toggle('hidden');$('menuToggle').setAttribute('aria-expanded',String(opening))});
+document.addEventListener('click',e=>{if(!e.target.closest('#menuToggle')&&!e.target.closest('#topMenu')){$('topMenu').classList.add('hidden');$('menuToggle').setAttribute('aria-expanded','false')}});
+function showPage(id){if(id==='connect'&&currentCoupleId)id='settings';if(id==='chat'&&currentCoupleId)setTimeout(()=>markChatRead(currentCoupleId),250);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const active=document.querySelector('#nav button.active');if(active)active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});window.scrollTo(0,0)}
+
+// Visual-only romantic experiences: no Firebase collections or Rules required.
+let auroraAudio=null,auroraOsc=null;
+$('auroraSound').onclick=()=>{try{if(auroraAudio){auroraAudio.close();auroraAudio=null;$('auroraSound').textContent='♫ Sound: OFF';return}auroraAudio=new (window.AudioContext||window.webkitAudioContext)();auroraOsc=auroraAudio.createOscillator();const gain=auroraAudio.createGain();auroraOsc.type='sine';auroraOsc.frequency.value=174;gain.gain.value=.018;auroraOsc.connect(gain);gain.connect(auroraAudio.destination);auroraOsc.start();$('auroraSound').textContent='♫ Sound: ON'}catch(e){toast('Sound is not available in this browser.')}};
+let heartAnim=null;
+function drawInfiniteHeart(){const c=$('heartStars'),ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,rect.width*dpr);c.height=Math.max(1,rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height,cx=w/2,cy=h/2;let pts=[];for(let i=0;i<1150;i++){const t=Math.random()*Math.PI*2;const x=16*Math.pow(Math.sin(t),3);const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);pts.push({x:cx+x*(Math.min(w,h)/39),y:cy-y*(Math.min(w,h)/39),a:Math.random()*Math.PI*2,r:Math.random()*1.8+.35,delay:Math.random()*1.8})}let start=performance.now();cancelAnimationFrame(heartAnim);$('heartUniverseLabel').classList.remove('show');function frame(now){let elapsed=(now-start)/1000;ctx.clearRect(0,0,w,h);for(let i=0;i<190;i++){let x=(i*83.17%w),y=(i*47.31%h);ctx.fillStyle='rgba(180,210,255,.55)';ctx.fillRect(x,y,1,1)}pts.forEach((p,i)=>{let k=Math.min(1,Math.max(0,(elapsed-p.delay)/2.2));let x=cx+(p.x-cx)*k+Math.sin(elapsed*1.7+p.a)*2;let y=cy+(p.y-cy)*k+Math.cos(elapsed*1.5+p.a)*2;let alpha=.35+.65*Math.abs(Math.sin(elapsed*2+i));ctx.beginPath();ctx.fillStyle=`rgba(255,${100+Math.floor(alpha*100)},${190+Math.floor(alpha*60)},${alpha})`;ctx.shadowBlur=8;ctx.shadowColor='#ff55dc';ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill()});ctx.shadowBlur=0;if(elapsed>2.8)$('heartUniverseLabel').classList.add('show');heartAnim=requestAnimationFrame(frame)}heartAnim=requestAnimationFrame(frame)}
+$('heartReveal').onclick=drawInfiniteHeart;$('heartReset').onclick=()=>{drawInfiniteHeart();toast('Your infinite heart is being reborn ✨')};window.addEventListener('resize',()=>{if($('infiniteheart').classList.contains('active'))drawInfiniteHeart()});
+
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 $('authToggle').onclick=()=>{signupMode=!signupMode;$('authTitle').textContent=signupMode?'Create your little account':'Welcome back, love';$('authBtn').textContent=signupMode?'Create account 💗':'Log in 💕';$('authToggle').textContent=signupMode?'I already have an account':'Create a new account';$('nameWrap').classList.toggle('hidden',!signupMode)};
 $('authBtn').onclick=async()=>{const email=$('emailInput').value.trim(),pass=$('passwordInput').value,name=$('nameInput').value.trim();if(!email||!pass||(signupMode&&!name)){toast('Please fill in all fields.');return}try{if(signupMode){const cred=await auth.createUserWithEmailAndPassword(email,pass);await db.collection('users').doc(cred.user.uid).set({uid:cred.user.uid,name,email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),coupleId:null});}else{await auth.signInWithEmailAndPassword(email,pass)}}catch(e){toast(errText(e))}};
 function clearListeners(){if(unsubProfile)unsubProfile();unsubProfile=null;unsubs.forEach(fn=>{try{fn()}catch(_){}});unsubs=[]}
-function startApp(user){me=user;$('authView').classList.add('hidden');$('mainView').classList.remove('hidden');$('navWrap').classList.remove('hidden');clearListeners();unsubProfile=db.collection('users').doc(me.uid).onSnapshot(async snap=>{if(!snap.exists){try{await db.collection('users').doc(me.uid).set({uid:me.uid,name:me.email.split('@')[0],email:me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),coupleId:null})}catch(e){toast(errText(e))}return}profile=snap.data();$('myName').textContent=profile.name||'You';setAvatar('myAvatar',profile.photoURL);setAvatar('settingsAvatar',profile.photoURL);$('editName').value=profile.name||'';$('welcomeText').textContent='Welcome, '+(profile.name||'love')+'. Your little world is waiting.';currentCoupleId=profile.coupleId||null;if(currentCoupleId)watchCouple(currentCoupleId);else{couple=null;$('partnerName').textContent='Not connected';$('connectionHint').textContent='Not connected yet. Create an invite code or enter your partner’s code.';clearCoupleListeners()}})}
+function updateConnectionUI(){const connected=!!currentCoupleId;const navBtn=$('connectNavBtn');if(navBtn)navBtn.classList.toggle('hidden',connected);const homeBtn=document.querySelector('#home button[onclick*="connect"]');if(homeBtn){homeBtn.classList.toggle('hidden',connected);homeBtn.textContent='Partner link active ✓'}const box=$('connectionSettings');const setup=$('settingsConnectBtn');if(box){if(connected){const partnerName=$('partnerName').textContent||'Your partner';box.innerHTML='<strong>● LINK ACTIVE</strong><br>Connected privately with '+escapeHtml(partnerName)+'.<br><span class="small">This space is reserved for these two accounts.</span>';if(setup)setup.classList.add('hidden')}else{box.textContent='Your private partner link is not active yet.';if(setup)setup.classList.remove('hidden')}}}function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+
+function startApp(user){me=user;$('authView').classList.add('hidden');$('mainView').classList.remove('hidden');$('navWrap').classList.remove('hidden');clearListeners();unsubProfile=db.collection('users').doc(me.uid).onSnapshot(async snap=>{if(!snap.exists){try{await db.collection('users').doc(me.uid).set({uid:me.uid,name:me.email.split('@')[0],email:me.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),coupleId:null})}catch(e){toast(errText(e))}return}profile=snap.data();$('myName').textContent=profile.name||'You';setAvatar('myAvatar',profile.photoURL);setAvatar('settingsAvatar',profile.photoURL);$('editName').value=profile.name||'';$('welcomeText').textContent='Welcome, '+(profile.name||'there')+'. Your private universe is ready.';currentCoupleId=profile.coupleId||null;updateConnectionUI();if(currentCoupleId)watchCouple(currentCoupleId);else{couple=null;stopHeartbeat();$('partnerName').textContent='Not connected';$('connectionHint').textContent='Your shared universe is waiting to be activated.';clearCoupleListeners();updateConnectionUI()}})}
 function clearCoupleListeners(){unsubs.forEach(fn=>{try{fn()}catch(_){}});unsubs=[]}
-function watchCouple(cid){if(currentCoupleId===cid&&couple)return;currentCoupleId=cid;clearCoupleListeners();unsubs.push(db.collection('couples').doc(cid).onSnapshot(s=>{if(!s.exists)return;couple=s.data();const partner=(couple.members||[]).find(uid=>uid!==me.uid);if(partner){db.collection('users').doc(partner).get().then(p=>{const pd=p.exists?p.data():{};$('partnerName').textContent=pd.name||'Your person';setAvatar('partnerAvatar',pd.photoURL)}).catch(()=>{$('partnerName').textContent='Connected'})}$('connectionHint').textContent='You are connected. Your little universe is shared. 💗';if(couple.anniversaryDate){$('anniversaryInput').value=couple.anniversaryDate;$('dateLabel').textContent='Our date: '+couple.anniversaryDate;updateCountdown(couple.anniversaryDate)}else updateCountdown('');watchCollection(cid,'notes','notesList','text');watchCollection(cid,'memories','memoriesList','text');watchChat(cid);watchGallery(cid)}))}
+function watchCouple(cid){if(currentCoupleId===cid&&couple)return;currentCoupleId=cid;clearCoupleListeners();unsubs.push(db.collection('couples').doc(cid).onSnapshot(s=>{if(!s.exists)return;couple=s.data();const partner=(couple.members||[]).find(uid=>uid!==me.uid);if(partner){db.collection('users').doc(partner).get().then(p=>{const pd=p.exists?p.data():{};$('partnerName').textContent=pd.name||'Your person';setAvatar('partnerAvatar',pd.photoURL);updateConnectionUI()}).catch(()=>{$('partnerName').textContent='Connected'})}$('connectionHint').textContent='Your partner link is active. Your shared universe is online. ✦';updateConnectionUI();if(couple.anniversaryDate){$('anniversaryInput').value=couple.anniversaryDate;$('dateLabel').textContent='Our date: '+couple.anniversaryDate;updateCountdown(couple.anniversaryDate)}else updateCountdown('');watchCollection(cid,'notes','notesList','text');watchCollection(cid,'memories','memoriesList','text');watchChat(cid);watchGallery(cid);startHeartbeat(cid)}))}
 function watchCollection(cid,sub,target,field){const ref=db.collection('couples').doc(cid).collection(sub).orderBy('createdAt','desc').limit(50);unsubs.push(ref.onSnapshot(s=>{const el=$(target);el.innerHTML='';if(s.empty){el.innerHTML='<p class="muted small">Nothing here yet. Make the first sweet memory. ♡</p>';return}s.forEach(d=>{const x=d.data(),item=document.createElement('div');item.className='item';const p=document.createElement('p');p.textContent=x[field]||'';const small=document.createElement('small');small.textContent=(x.authorName||'Someone you love')+' · '+dateText(x.createdAt);item.append(p,small);el.append(item)})},e=>toast(errText(e))))}
 function setAvatar(id,url){const el=$(id);if(!el)return;if(url){el.src=url;el.classList.remove('hidden')}else{el.removeAttribute('src');el.classList.add('hidden')}}
 function partnerUid(){return couple&&Array.isArray(couple.members)?couple.members.find(uid=>uid!==me.uid):null}
@@ -172,29 +402,46 @@ async function markChatRead(cid){if(!me||!cid||!$('chat').classList.contains('ac
 function watchChat(cid){const ref=db.collection('couples').doc(cid).collection('messages').orderBy('createdAt','asc').limit(100);unsubs.push(ref.onSnapshot(s=>{const el=$('chatList');el.innerHTML='';const other=partnerUid();s.forEach(d=>{const x=d.data(),mine=x.senderUid===me.uid,row=document.createElement('div');row.className='chat-row '+(mine?'mine':'theirs');const bubble=document.createElement('div');bubble.className='chat-bubble';const p=document.createElement('div');p.textContent=x.text||'';const meta=document.createElement('div');meta.className='chat-meta';const time=document.createElement('span');time.textContent=dateText(x.createdAt);meta.append(time);if(mine){const seen=document.createElement('span');const readBy=Array.isArray(x.readBy)?x.readBy:[];seen.className=readBy.includes(other)?'seen':'';seen.textContent=readBy.includes(other)?'Seen':'Sent';meta.append(seen)}bubble.append(p,meta);row.append(bubble);el.append(row)});el.scrollTop=el.scrollHeight;if($('chat').classList.contains('active'))markChatRead(cid)},e=>toast(errText(e))))}
 function cloudinaryAttachmentUrl(url){return String(url||'').replace('/upload/','/upload/fl_attachment/')}
 function watchGallery(cid){
-  const ref=db.collection('couples').doc(cid).collection('memories').where('mediaPath','!=',null).limit(30);
+  const ref=db.collection('couples').doc(cid).collection('memories').orderBy('createdAt','desc').limit(60);
   unsubs.push(ref.onSnapshot(s=>{
     const el=$('galleryList');el.innerHTML='';
-    if(s.empty){el.innerHTML='<p class="muted small">Your shared photo memories will appear here. ♡</p>';return;}
+    const todayEl=$('todayPhotos'),countEl=$('todayPhotoCount');
+    const todayStart=new Date();todayStart.setHours(0,0,0,0);
+    const todayEnd=new Date(todayStart);todayEnd.setDate(todayEnd.getDate()+1);
+    const all=[];
     s.forEach(d=>{
       const x=d.data();if(!x.downloadURL)return;
+      all.push({id:d.id,data:x});
       const card=document.createElement('div');card.className='item stack';
       const img=document.createElement('img');img.src=x.downloadURL;img.alt=x.text||'Shared couple memory';
       img.loading='lazy';img.style.width='100%';img.style.maxHeight='420px';img.style.objectFit='contain';img.style.borderRadius='13px';img.style.background='#100914';
       const info=document.createElement('small');info.textContent=(x.authorName||'Someone you love')+' · '+dateText(x.createdAt);
       const actions=document.createElement('div');actions.className='gallery-actions';const open=document.createElement('a');open.href=x.downloadURL;open.target='_blank';open.rel='noopener';open.textContent='View full photo ↗';const download=document.createElement('a');download.href=cloudinaryAttachmentUrl(x.downloadURL);download.target='_blank';download.rel='noopener';download.textContent='Download photo ↓';actions.append(open,download);card.append(img,info,actions);el.append(card);
     });
+    if(!all.length)el.innerHTML='<p class="muted small">Your shared photo memories will appear here. ♡</p>';
+    const todays=all.filter(item=>{const ts=item.data.createdAt;const d=ts&&typeof ts.toDate==='function'?ts.toDate():(ts?new Date(ts):null);return d&&d>=todayStart&&d<todayEnd;}).slice(0,4);
+    if(countEl)countEl.textContent=String(todays.length);
+    if(todayEl){
+      todayEl.innerHTML='';
+      if(!todays.length){todayEl.innerHTML='<p class="today-photo-empty">No photos shared today yet. Your new moments will appear here. ♡</p>';}
+      else todays.forEach(item=>{const a=document.createElement('a');a.href=item.data.downloadURL;a.target='_blank';a.rel='noopener';a.title=(item.data.authorName||'Your person')+' · '+dateText(item.data.createdAt);const im=document.createElement('img');im.src=item.data.downloadURL;im.alt='Photo shared today';im.loading='lazy';a.append(im);todayEl.append(a)});
+    }
   },e=>toast(errText(e))));
 }
 function dateText(ts){try{return ts&&ts.toDate?ts.toDate().toLocaleString(): 'Just now'}catch(_){return 'Just now'}}
 function needCouple(){if(!currentCoupleId){toast('Connect with your person first. 💗');showPage('connect');return false}return true}
-$('createInvite').onclick=async()=>{if(!me)return;try{const code=Math.random().toString(36).slice(2,8).toUpperCase();const now=firebase.firestore.Timestamp.now();await db.collection('pairInvites').doc(code).set({ownerUid:me.uid,createdAt:now,expiresAt:firebase.firestore.Timestamp.fromMillis(Date.now()+24*60*60*1000),used:false,usedBy:null});localStorage.setItem('ekoraInviteCode',code);$('inviteCode').textContent=code;$('inviteBox').classList.remove('hidden');toast('Invite code created! Share it with your person.')}catch(e){toast(errText(e))}};
+$('createInvite').onclick=async()=>{if(!me)return;try{const code=Math.random().toString(36).slice(2,8).toUpperCase();const now=firebase.firestore.Timestamp.now();await db.collection('pairInvites').doc(code).set({ownerUid:me.uid,createdAt:now,expiresAt:firebase.firestore.Timestamp.fromMillis(Date.now()+24*60*60*1000),used:false,usedBy:null});localStorage.setItem('ekoraInviteCode',code);$('inviteCode').textContent=code;$('inviteBox').classList.remove('hidden');toast('Private access code generated. Share it with your person.')}catch(e){toast(errText(e))}};
 $('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText($('inviteCode').textContent);toast('Invite code copied 💗')}catch(_){toast('Your code is '+$('inviteCode').textContent)}};
 $('joinInvite').onclick=async()=>{const code=$('joinCode').value.trim().toUpperCase();if(!code){toast('Enter your partner’s code first.');return}try{const invRef=db.collection('pairInvites').doc(code);await db.runTransaction(async tx=>{const inv=await tx.get(invRef);if(!inv.exists)throw new Error('Invite code not found.');const data=inv.data();if(data.used||data.expiresAt.toMillis()<=Date.now())throw new Error('This invite code has expired or was used.');if(data.ownerUid===me.uid)throw new Error('You cannot use your own invite code.');const ownerRef=db.collection('users').doc(data.ownerUid),myRef=db.collection('users').doc(me.uid);const mine=await tx.get(myRef);if(!mine.exists)throw new Error('Your profile could not be found.');if(mine.data().coupleId)throw new Error('Your account is already connected.');const cid=db.collection('couples').doc().id;tx.set(db.collection('couples').doc(cid),{members:[data.ownerUid,me.uid],createdAt:firebase.firestore.FieldValue.serverTimestamp(),anniversaryDate:''});tx.update(ownerRef,{coupleId:cid});tx.update(myRef,{coupleId:cid});tx.update(invRef,{used:true,usedBy:me.uid})});toast('You are connected! 💞')}catch(e){toast(errText(e))}};
-$('saveDate').onclick=async()=>{if(!needCouple())return;const date=$('anniversaryInput').value;if(!date){toast('Choose your special date.');return}try{await db.collection('couples').doc(currentCoupleId).update({anniversaryDate:date});toast('Your special date is saved 💗')}catch(e){toast(errText(e))}};
-function updateCountdown(date){if(!date){$('countdown').textContent='Set your date';$('dateCountdown').textContent='♡';return}const target=new Date(date+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);const diff=Math.ceil((target-today)/86400000);const text=diff>0?diff+' days to go':diff===0?'It’s our special day!':'Together for '+Math.abs(diff)+' days';$('countdown').textContent=text;$('dateCountdown').textContent=text;$('dateMessage').textContent=diff>0?'Counting every little moment until our day. 💕':'Every day with you is our favourite day. 💗'}
+$('saveDate').onclick=async()=>{if(!needCouple())return;const date=$('anniversaryInput').value;if(!date){toast('Choose your special date.');return}try{await db.collection('couples').doc(currentCoupleId).update({anniversaryDate:date});updateCountdown(date);toast('Your anniversary countdown is live 💗')}catch(e){toast(errText(e))}};
+$('editAnniversary').onclick=()=>{$('anniversarySetup').classList.remove('hidden');$('editAnniversary').classList.add('hidden');$('anniversaryInput').focus()};
+let anniversaryTimer=null;let anniversaryDateValue='';
+function nextAnniversary(date,now){const parts=date.split('-').map(Number);if(parts.length!==3||!parts.every(Number.isFinite))return null;const month=parts[1]-1,day=parts[2];let year=now.getFullYear();let candidate=new Date(year,month,day,0,0,0,0);if(candidate<new Date(now.getFullYear(),now.getMonth(),now.getDate())){year++}return new Date(year,month,day,0,0,0,0)}
+function addMonthsClamped(date,months){const d=new Date(date),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+months);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d}
+function countdownParts(now,target){let cursor=new Date(now);let years=target.getFullYear()-cursor.getFullYear();let mark=new Date(cursor);mark.setFullYear(mark.getFullYear()+years);if(mark>target){years--;mark=new Date(cursor);mark.setFullYear(mark.getFullYear()+years)}cursor=mark;let months=(target.getFullYear()-cursor.getFullYear())*12+(target.getMonth()-cursor.getMonth());mark=addMonthsClamped(cursor,months);if(mark>target){months--;mark=addMonthsClamped(cursor,months)}cursor=mark;let ms=Math.max(0,target.getTime()-cursor.getTime());let days=Math.floor(ms/86400000);ms-=days*86400000;const weeks=Math.floor(days/7);days%=7;const hours=Math.floor(ms/3600000);ms-=hours*3600000;const minutes=Math.floor(ms/60000);ms-=minutes*60000;const seconds=Math.floor(ms/1000);return [years,months,weeks,days,hours,minutes,seconds]}
+function updateCountdown(date){anniversaryDateValue=date||'';if(anniversaryTimer){clearInterval(anniversaryTimer);anniversaryTimer=null}const homeGrid=$('homeDateCountdown'),display=$('dateCountdown'),message=$('dateMessage'),homeMessage=$('homeDateMessage'),setup=$('anniversarySetup'),edit=$('editAnniversary');if($('anniversaryInput')&&date)$('anniversaryInput').value=date;if(!date){if(setup)setup.classList.remove('hidden');if(edit)edit.classList.add('hidden');const empty='<div class="countdown-unit"><strong>--</strong><span>Years</span></div><div class="countdown-unit"><strong>--</strong><span>Months</span></div><div class="countdown-unit"><strong>--</strong><span>Weeks</span></div><div class="countdown-unit"><strong>--</strong><span>Days</span></div><div class="countdown-unit"><strong>--</strong><span>Hours</span></div><div class="countdown-unit"><strong>--</strong><span>Minutes</span></div><div class="countdown-unit"><strong>--</strong><span>Seconds</span></div>';if(homeGrid)homeGrid.innerHTML=empty;if(display)display.innerHTML=empty;if(message)message.textContent='Set your special date to start the countdown. ♡';if(homeMessage)homeMessage.textContent='Set your anniversary date to start the countdown.';return}if(setup)setup.classList.add('hidden');if(edit)edit.classList.remove('hidden');const tick=()=>{const now=new Date();const target=nextAnniversary(anniversaryDateValue,now);if(!target)return;const isToday=target.getFullYear()===now.getFullYear()&&target.getMonth()===now.getMonth()&&target.getDate()===now.getDate();const vals=countdownParts(now,target);const labels=['Years','Months','Weeks','Days','Hours','Minutes','Seconds'];const markup=vals.map((v,i)=>'<div class="countdown-unit"><strong>'+String(v).padStart(i>3?2:1,'0')+'</strong><span>'+labels[i]+'</span></div>').join('');if(homeGrid)homeGrid.innerHTML=markup;if(display)display.innerHTML=markup;const note=isToday?'Today is your day. Happy anniversary, love! ✨':'Next celebration: '+target.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});if(message)message.textContent=note+' · Counting every moment until we celebrate again. 💗';if(homeMessage)homeMessage.textContent=note};tick();anniversaryTimer=setInterval(tick,1000)}
 $('addNote').onclick=()=>addText('notes','noteText');$('addMemory').onclick=()=>addText('memories','memoryText');
-async function addText(sub,input){if(!needCouple())return;const textVal=$(input).value.trim();if(!textVal){toast('Write a little something first.');return}try{await db.collection('couples').doc(currentCoupleId).collection(sub).add({text:textVal,authorUid:me.uid,authorName:profile.name||'Love',createdAt:firebase.firestore.FieldValue.serverTimestamp()});$(input).value='';toast('Saved with love 💗')}catch(e){toast(errText(e))}}
+async function addText(sub,input){if(!needCouple())return;const textVal=$(input).value.trim();if(!textVal){toast('Write a little something first.');return}try{await db.collection('couples').doc(currentCoupleId).collection(sub).add({text:textVal,authorUid:me.uid,authorName:profile.name||'Love',createdAt:firebase.firestore.FieldValue.serverTimestamp()});$(input).value='';toast('Saved to your shared story. ✦')}catch(e){toast(errText(e))}}
 $('sendChat').onclick=async()=>{if(!needCouple())return;const textVal=$('chatText').value.trim();if(!textVal)return;try{await db.collection('couples').doc(currentCoupleId).collection('messages').add({text:textVal,senderUid:me.uid,senderName:profile.name||'Love',createdAt:firebase.firestore.FieldValue.serverTimestamp(),readBy:[me.uid]});$('chatText').value=''}catch(e){toast(errText(e))}};
 $('uploadFile').onclick=async()=>{
   if(!needCouple())return;
@@ -225,20 +472,143 @@ $('uploadFile').onclick=async()=>{
       contentType:file.type
     });
     $('galleryFile').value='';
-    toast('Your photo is shared with love 💗');
+    toast('Added to your shared collection. ✦');
   }catch(e){toast(e.message||'Photo upload failed.');}
   finally{button.disabled=false;button.textContent='Upload memory';}
 };
+
+const dailyQuestions=[
+  'What is one little thing I do that always makes you smile?',
+  'Which memory of us would you love to relive right now?',
+  'What is something new you want us to experience together?',
+  'When do you feel most loved by me?',
+  'If we could go anywhere tomorrow, where would we go?',
+  'What is your favourite thing about our story?',
+  'What small promise should we make to each other today?'
+];
+function setDailyQuestion(){const day=Math.floor(Date.now()/86400000);$('dailyQuestion').textContent=dailyQuestions[((day%dailyQuestions.length)+dailyQuestions.length)%dailyQuestions.length];}
+setDailyQuestion();
+$('saveDailyAnswer').onclick=async()=>{const answer=$('dailyAnswer').value.trim();if(!needCouple())return;if(!answer){toast('Write your answer first 💗');return}try{await db.collection('couples').doc(currentCoupleId).collection('notes').add({text:'💗 DAILY QUESTION — '+$('dailyQuestion').textContent+'\nAnswer: '+answer,authorUid:me.uid,authorName:profile.name||'Love',createdAt:firebase.firestore.FieldValue.serverTimestamp()});$('dailyAnswer').value='';toast("Today's answer is shared with your person.")}catch(e){toast(errText(e))}};
 $('stickerGrid').innerHTML=stickers.map((s,i)=>`<button class="sticker" data-sticker="${i}" aria-label="Send sticker">${s}</button>`).join('');
 $('stickerGrid').onclick=async e=>{const b=e.target.closest('[data-sticker]');if(!b)return;if(!needCouple())return;const emoji=stickers[Number(b.dataset.sticker)];try{await db.collection('couples').doc(currentCoupleId).collection('messages').add({text:emoji,senderUid:me.uid,senderName:profile.name||'Love',createdAt:firebase.firestore.FieldValue.serverTimestamp(),readBy:[me.uid]});toast('Cute sticker sent! 🧸')}catch(err){toast(errText(err))}};
 $('revealHeart').onclick=()=>{$('revealedName').textContent=profile&&profile.partnerName?profile.partnerName:($('partnerName').textContent==='Not connected'?'Your person is waiting here 💗':$('partnerName').textContent);$('revealedName').classList.remove('hidden');$('revealedName').style.animation='none';void $('revealedName').offsetWidth;$('revealedName').style.animation='pop .4s'}; 
-$('uploadProfile').onclick=async()=>{const file=$('profileFile').files[0];if(!file){toast('Choose a profile photo first.');return}if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('Choose JPG, PNG or WEBP.');return}if(file.size>5*1024*1024){toast('Profile photo must be under 5 MB.');return}const btn=$('uploadProfile');btn.disabled=true;btn.textContent='Uploading…';try{const fd=new FormData();fd.append('file',file);fd.append('upload_preset','ekora_gallery_unsigned');const response=await fetch('https://api.cloudinary.com/v1_1/l0zkg5fe/image/upload',{method:'POST',body:fd});const result=await response.json();if(!response.ok)throw new Error(result.error?.message||'Profile photo upload failed');await db.collection('users').doc(me.uid).update({photoURL:result.secure_url});$('profileFile').value='';toast('Profile photo updated 💗')}catch(e){toast(e.message||'Could not update profile photo')}finally{btn.disabled=false;btn.textContent='Update profile photo 📷'}};
-$('saveName').onclick=async()=>{const name=$('editName').value.trim();if(!name||name.length>60){toast('Enter a name up to 60 characters.');return}try{await db.collection('users').doc(me.uid).update({name});toast('Name updated 💗')}catch(e){toast(errText(e))}};
+$('uploadProfile').onclick=async()=>{const file=$('profileFile').files[0];if(!file){toast('Choose a profile photo first.');return}if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('Choose JPG, PNG or WEBP.');return}if(file.size>5*1024*1024){toast('Profile photo must be under 5 MB.');return}const btn=$('uploadProfile');btn.disabled=true;btn.textContent='Uploading…';try{const fd=new FormData();fd.append('file',file);fd.append('upload_preset','ekora_gallery_unsigned');const response=await fetch('https://api.cloudinary.com/v1_1/l0zkg5fe/image/upload',{method:'POST',body:fd});const result=await response.json();if(!response.ok)throw new Error(result.error?.message||'Profile photo upload failed');await db.collection('users').doc(me.uid).update({photoURL:result.secure_url});$('profileFile').value='';toast('Profile image updated. ✦')}catch(e){toast(e.message||'Could not update profile photo')}finally{btn.disabled=false;btn.textContent='Update profile photo 📷'}};
+$('saveName').onclick=async()=>{const name=$('editName').value.trim();if(!name||name.length>60){toast('Enter a name up to 60 characters.');return}try{await db.collection('users').doc(me.uid).update({name});toast('Display name updated. ✦')}catch(e){toast(errText(e))}};
 $('logout').onclick=()=>auth.signOut();
 function setHourlyLine(){const index=Math.floor(Date.now()/3600000)%lines.length;$('romanticLine').textContent=lines[index];}
 function makeFloaties(){const root=$('floaties');const symbols=['♡','♥','✧','💗'];for(let i=0;i<10;i++){const el=document.createElement('span');el.className='floaty';el.textContent=symbols[i%symbols.length];el.style.setProperty('--x',(Math.random()*100)+'%');el.style.setProperty('--s',(12+Math.random()*17)+'px');el.style.setProperty('--d',(12+Math.random()*14)+'s');el.style.animationDelay=(-Math.random()*20)+'s';root.append(el)}}
-try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(user=>{if(user)startApp(user);else{clearListeners();me=null;profile=null;couple=null;$('mainView').classList.add('hidden');$('navWrap').classList.add('hidden');$('authView').classList.remove('hidden')}})}catch(e){console.error(e);toast('Firebase did not initialize. Check your Web App configuration.')}
+
+// NEW FEATURES: use only the existing couples/{coupleId}/messages and memories paths.
+// No Firebase config, API key, Cloudinary settings, or security rules are changed.
+const mysteryIdeas=[
+  'Tell your person one tiny thing they did that made your day better. 💗',
+  'Send your person a memory you never want to forget. ✨',
+  'Give your person a 10-second virtual hug. 🫂',
+  'Tell your person one thing you are excited to do together. 🌷',
+  'Describe your favourite moment with your person in three words. 💞',
+  'Send a voice note saying their name with a smile. 🎀',
+  'Make one little promise for your next time together. 🌙'
+];
+const battleQuestions=[
+  'Which little thing makes your partner smile instantly?',
+  'What would be your partner’s perfect surprise date?',
+  'Which memory would your partner choose to relive?',
+  'What is one thing your partner always notices about you?',
+  'If you had one free day together, what would your partner choose to do?',
+  'What is your partner’s favourite way to feel loved?',
+  'Which place would your partner love to visit with you?'
+];
+function daySeed(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+function featureMsg(text,kind){
+  // Use the exact same document shape as the working chat messages.
+  // Keep the feature type in the visible text so restrictive Firestore Rules
+  // that validate allowed message fields do not reject Secret Signal/Battle.
+  return db.collection('couples').doc(currentCoupleId).collection('messages').add({
+    text,
+    senderUid:me.uid,
+    senderName:profile?.name||'Love',
+    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+    readBy:[me.uid]
+  });
+}
+$('openMystery').onclick=async()=>{if(!needCouple())return;const key='ekoraMystery_'+currentCoupleId+'_'+daySeed();let idx=daySeed()%mysteryIdeas.length;try{const saved=localStorage.getItem(key);if(saved){$('mysteryContent').textContent=saved;toast('Today’s mystery is already unlocked. 💗');return}const surprise=mysteryIdeas[idx];$('mysteryContent').textContent=surprise;localStorage.setItem(key,surprise);await featureMsg('🎁 MYSTERY BOX: '+surprise,'mystery');toast('Mystery unlocked and shared! ✨')}catch(e){toast(errText(e))}};
+$('battleQuestion').textContent=battleQuestions[daySeed()%battleQuestions.length];
+$('sendBattle').onclick=async()=>{if(!needCouple())return;const answer=$('battleAnswer').value.trim();if(!answer){toast('Write your answer first.');return}try{await featureMsg('⚔️ COUPLE BATTLE — '+$('battleQuestion').textContent+'\nAnswer: '+answer,'battle');$('battleAnswer').value='';toast('Your battle answer is shared! 💗')}catch(e){toast(errText(e))}};
+document.querySelectorAll('[data-signal]').forEach(btn=>btn.addEventListener('click',async()=>{if(!needCouple())return;const signal=btn.dataset.signal;try{await featureMsg('💌 SECRET SIGNAL: '+signal,'signal');$('signalStatus').textContent='Signal sent: '+signal;toast('Secret signal sent to your person! 💗')}catch(e){toast(errText(e))}}));
+
+
+
+function stopHeartbeat(){if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}if(partnerPresenceUnsub){partnerPresenceUnsub();partnerPresenceUnsub=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&me&&currentCoupleId)db.collection('users').doc(me.uid).update({ekoraLastSeen:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})});
+
+try{
+  firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();
+  db=firebase.firestore();
+  // Explicitly persist the signed-in session across app/browser restarts.
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(()=>{
+    auth.onAuthStateChanged(user=>{
+      if(user){
+        $('authView').classList.add('hidden');
+        startApp(user);
+      }else{
+        clearListeners();stopHeartbeat();me=null;profile=null;couple=null;
+        $('mainView').classList.add('hidden');
+        $('navWrap').classList.add('hidden');
+        $('authView').classList.remove('hidden');
+      }
+    });
+  }).catch(e=>{
+    console.error('Auth persistence setup failed:',e);
+    // Still resolve the current auth state; do not show login before Firebase responds.
+    auth.onAuthStateChanged(user=>{
+      if(user){$('authView').classList.add('hidden');startApp(user);}
+      else{$('mainView').classList.add('hidden');$('navWrap').classList.add('hidden');$('authView').classList.remove('hidden');}
+    });
+  });
+}catch(e){console.error(e);$('authView').classList.remove('hidden');toast('Firebase did not initialize. Check your Web App configuration.')}
 setHourlyLine();setInterval(setHourlyLine,60000);makeFloaties();
+</script>
+
+<script>
+/* EKORA native-app interaction polish:
+   stop accidental browser text selection/context menus and pull-to-refresh gestures.
+   Inputs remain selectable/editable. */
+(function(){
+  const editable = el => !!(el && (el.closest('input,textarea,[contenteditable="true"]')));
+  document.addEventListener('contextmenu', function(e){
+    if(!editable(e.target)) e.preventDefault();
+  }, {passive:false});
+  document.addEventListener('selectstart', function(e){
+    if(!editable(e.target)) e.preventDefault();
+  }, {passive:false});
+  document.addEventListener('copy', function(e){
+    if(!editable(e.target)) e.preventDefault();
+  }, {passive:false});
+  document.addEventListener('dragstart', function(e){
+    if(e.target && e.target.tagName === 'IMG') e.preventDefault();
+  }, {passive:false});
+  // CSS overscroll-behavior handles modern Android browsers/WebViews.
+  // This guard handles downward pull gestures at the very top on older WebViews.
+  let startY=0, startX=0, tracking=false;
+  document.addEventListener('touchstart', function(e){
+    if(e.touches && e.touches.length===1){
+      startY=e.touches[0].clientY; startX=e.touches[0].clientX; tracking=true;
+    } else tracking=false;
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!tracking || !e.touches || e.touches.length!==1) return;
+    const dy=e.touches[0].clientY-startY;
+    const dx=e.touches[0].clientX-startX;
+    const target=e.target;
+    const scrollable=target && target.closest && target.closest('textarea,.nav,[data-scrollable="true"]');
+    if(dy>8 && Math.abs(dy)>Math.abs(dx)*1.15 && window.scrollY<=0 && !scrollable){
+      e.preventDefault();
+    }
+  }, {passive:false});
+  document.addEventListener('touchend', function(){tracking=false;},{passive:true});
+  document.addEventListener('touchcancel', function(){tracking=false;},{passive:true});
+})();
 </script>
 </body>
 </html>
